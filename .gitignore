@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# PowerShell
+*.ps1xml
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Claude Code specific
+# Global Claude Code directories (cache, tasks, teams are project-local too)
+.claude/cache/
+.claude/tasks/
+.claude/teams/
+
+# Project-level Claude Code configuration files
+.claude/settings.json
+.claude/settings.local.json
+.claude.json
+
+# Justfile backup
+*.just~
+
+# Downloads
+downloads/
+*.zip
+*.exe
+*.msi

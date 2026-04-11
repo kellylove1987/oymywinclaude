@@ -1,0 +1,11 @@
+{
+  "name": "powershell-lsp",
+  "version": "1.0.0",
+  "description": "PowerShell language server (PowerShell Editor Services) for type checking and code intelligence",
+  "author": {
+    "name": "RAY",
+    "email": "ray@devmeta.local"
+  },
+  "category": "development",
+  "strict": false
+}

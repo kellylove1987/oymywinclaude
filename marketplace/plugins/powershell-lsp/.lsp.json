@@ -1,0 +1,16 @@
+{
+  "powershell": {
+    "command": "pwsh",
+    "args": [
+      "-NoLogo",
+      "-NoProfile",
+      "-Command",
+      "Import-Module PowerShellEditorServices; Start-EditorServices -HostName 'Claude Code' -HostProfileId 'ClaudeCode' -HostVersion '1.0.0' -Stdio -LanguageServiceOnly -LogPath \"$env:TEMP\\pes-claude.log\" -LogLevel 'Warning'"
+    ],
+    "extensionToLanguage": {
+      ".ps1": "powershell",
+      ".psm1": "powershell",
+      ".psd1": "powershell"
+    }
+  }
+}
