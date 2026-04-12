@@ -20,6 +20,7 @@ Write-Host ""
 
 function Unregister-Plugin {
     param([string]$PluginId)
+    Set-ConsoleUtf8
     $output = & claude plugin list 2>&1
     if ($output -match [regex]::Escape($PluginId)) {
         & claude plugin uninstall $PluginId *>$null

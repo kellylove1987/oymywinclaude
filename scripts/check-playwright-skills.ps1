@@ -25,6 +25,7 @@ Write-Host "[OK] playwright-cli: $($pwCmd.Source)" -ForegroundColor Green
 # Try to list installed skills via claude skill list or similar
 $claudeCmd = Get-Command claude -ErrorAction SilentlyContinue
 if ($claudeCmd) {
+    Set-ConsoleUtf8
     $output = & claude skill list 2>&1
     if ($output -match "playwright") {
         Write-Host "[OK] Playwright skills: registered" -ForegroundColor Green

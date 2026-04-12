@@ -36,6 +36,7 @@ if ($pwCmd) {
 Write-Host "[INFO] Installing @playwright/cli@latest via npm..." -ForegroundColor Cyan
 
 try {
+    Set-ConsoleUtf8
     & npm install -g @playwright/cli@latest 2>&1 | Out-Null
     $pwCmd = Get-Command playwright-cli -ErrorAction SilentlyContinue
     if ($pwCmd) {

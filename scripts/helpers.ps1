@@ -3,6 +3,15 @@
 # ── 统一安装包缓存根目录 ──
 $script:DevSetupRoot = "D:\DevSetup"
 
+function Set-ConsoleUtf8 {
+    <#
+    .SYNOPSIS
+        Set console encoding to UTF-8 for correct emoji/Unicode output from external tools.
+        Call before running npm, uv, claude, playwright-cli or other Node.js/Rust CLIs.
+    #>
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+}
+
 function Refresh-Environment {
     <#
     .SYNOPSIS

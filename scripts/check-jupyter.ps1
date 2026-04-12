@@ -17,6 +17,7 @@ if (-not (Get-Command "uv.exe" -ErrorAction SilentlyContinue)) {
 }
 
 # ---- 2. Check jupyter-core via uv tool list ----
+Set-ConsoleUtf8
 $uvList = & uv tool list 2>&1
 $jupyterBlock = @()
 $inBlock = $false

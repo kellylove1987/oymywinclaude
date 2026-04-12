@@ -46,6 +46,7 @@ function Show-PluginStatus {
     }
 
     # Check plugin registration
+    Set-ConsoleUtf8
     $output = & claude plugin list 2>&1
     if ($output -match [regex]::Escape($PluginId)) {
         Write-Host "  Plugin   : enabled" -ForegroundColor Green

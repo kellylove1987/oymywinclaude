@@ -34,6 +34,7 @@ function Test-Binary {
 
 function Register-Plugin {
     param([string]$PluginId)
+    Set-ConsoleUtf8
     $output = & claude plugin list 2>&1
     $escaped = [regex]::Escape($PluginId)
     if ($output -match $escaped) {

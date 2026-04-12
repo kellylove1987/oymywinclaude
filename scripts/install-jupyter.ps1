@@ -47,6 +47,7 @@ foreach ($pkg in $packages[1..($packages.Length - 1)]) {
 
 # ---- 4. Check if already installed ----
 $alreadyInstalled = $false
+Set-ConsoleUtf8
 $uvList = & uv tool list 2>&1
 if ($uvList -match "jupyter-core") {
     Show-AlreadyInstalled -Tool "jupyter-core"
