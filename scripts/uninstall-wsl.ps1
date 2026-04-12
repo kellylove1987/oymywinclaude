@@ -7,8 +7,6 @@ param(
 
     [string]$TargetDir = "",
 
-    [switch]$Force,
-
     [switch]$RemoveBackup
 )
 
@@ -19,7 +17,7 @@ $ErrorActionPreference = "Stop"
 function Write-OK { param([string]$msg); Write-Host "[OK] $msg" -ForegroundColor Green }
 function Write-Info { param([string]$msg); Write-Host "[INFO] $msg" -ForegroundColor Cyan }
 function Write-Warn { param([string]$msg); Write-Host "[WARN] $msg" -ForegroundColor Yellow }
-function Write-Error { param([string]$msg); Write-Host "[ERROR] $msg" -ForegroundColor Red }
+function Write-ErrLog { param([string]$msg); Write-Host "[ERROR] $msg" -ForegroundColor Red }
 
 Write-Host "🗑️  Starting WSL distro uninstallation: $DistroName" -ForegroundColor Cyan
 
@@ -49,7 +47,7 @@ if (-not $distroExists) {
     if ($LASTEXITCODE -eq 0) {
         Write-OK "Unregistered WSL distro '$DistroName'"
     } else {
-        Write-Error "Failed to unregister WSL distro, error code: $LASTEXITCODE"
+        Write-ErrLog "Failed to unregister WSL distro, error code: $LASTEXITCODE"
         exit 1
     }
 }
@@ -67,7 +65,7 @@ if ($TargetDir -and (Test-Path $TargetDir)) {
         if (-not (Test-Path $TargetDir)) {
             Write-OK "Removed installation directory (cmd)"
         } else {
-            Write-Error "Failed to remove installation directory: $($_.Exception.Message)"
+            Write-ErrLog "Failed to remove installation directory: $($_.Exception.Message)"
             exit 1
         }
     }

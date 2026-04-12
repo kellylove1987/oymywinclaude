@@ -20,7 +20,8 @@ Write-Host "--- $FontName ---" -ForegroundColor Cyan
 
 $regPath = "HKCU:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts"
 if (-not (Test-Path $regPath)) {
-    Write-Host "[NOT INSTALLED] Run: just install" -ForegroundColor Red
+    Write-Host "[NOT INSTALLED]" -ForegroundColor Red
+    Write-Host "  Run 'just install-font' to install" -ForegroundColor DarkGray
     return
 }
 

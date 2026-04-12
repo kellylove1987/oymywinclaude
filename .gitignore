@@ -47,6 +47,7 @@ $RECYCLE.BIN/
 
 # PowerShell
 *.ps1xml
+PowerShellEditorServices.json
 
 # Temporary files
 *.tmp

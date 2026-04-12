@@ -20,7 +20,7 @@ if (-not $claudeCmd) {
 
 # ---- 2. Check MCP configuration ----
 try {
-    $env:CLAUDE_CODE_GIT_BASH_PATH = "D:\DevEnvs\Git\usr\bin\bash.exe"
+    $env:CLAUDE_CODE_GIT_BASH_PATH = "D:\DevEnvs\Git\bin\bash.exe"
     $mcpListOutput = & claude mcp list 2>&1
 
     if ($mcpListOutput -match "jupyter" -and $mcpListOutput -match "127\.0\.0\.1:8888") {

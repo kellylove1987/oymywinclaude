@@ -17,7 +17,7 @@ Write-Host ""
 # ---- 1. Check Claude Code ----
 $claudeCmd = Get-Command claude -ErrorAction SilentlyContinue
 if (-not $claudeCmd) {
-    Write-Host "[NOT INSTALLED] Claude Code" -ForegroundColor Yellow
+    Write-Host "[NOT INSTALLED] Claude Code" -ForegroundColor Red
     Write-Host "     Run 'just install-claude' to install Claude Code" -ForegroundColor DarkGray
     exit 0
 }
@@ -41,7 +41,7 @@ else {
 
 # Check Claude plugin
 try {
-    $env:CLAUDE_CODE_GIT_BASH_PATH = "D:\DevEnvs\Git\usr\bin\bash.exe"
+    $env:CLAUDE_CODE_GIT_BASH_PATH = "D:\DevEnvs\Git\bin\bash.exe"
     $pluginOutput = & claude plugin list 2>&1
     if ($pluginOutput -match "pyright-lsp@claude-plugins-official") {
         if ($pluginOutput -match "pyright-lsp@claude-plugins-official[\s\S]*Status.*✓ enabled") {
@@ -77,7 +77,7 @@ else {
 
 # Check Claude plugin
 try {
-    $env:CLAUDE_CODE_GIT_BASH_PATH = "D:\DevEnvs\Git\usr\bin\bash.exe"
+    $env:CLAUDE_CODE_GIT_BASH_PATH = "D:\DevEnvs\Git\bin\bash.exe"
     $pluginOutput = & claude plugin list 2>&1
     if ($pluginOutput -match "typescript-lsp@claude-plugins-official") {
         if ($pluginOutput -match "typescript-lsp@claude-plugins-official[\s\S]*Status.*✓ enabled") {
@@ -127,7 +127,7 @@ else {
 
     # Check Claude plugin
     try {
-        $env:CLAUDE_CODE_GIT_BASH_PATH = "D:\DevEnvs\Git\usr\bin\bash.exe"
+        $env:CLAUDE_CODE_GIT_BASH_PATH = "D:\DevEnvs\Git\bin\bash.exe"
         $pluginOutput = & claude plugin list 2>&1
         if ($pluginOutput -match "powershell-lsp@") {
             Write-Host "     powershell-lsp plugin: enabled" -ForegroundColor Green

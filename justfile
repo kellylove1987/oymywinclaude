@@ -19,7 +19,7 @@ default:
 # =============================================
 
 [doc('Install all development tools')]
-install-dev: (install-git) (install-fzf) (install-jq) (install-ripgrep) (install-psfzf) (install-pses) (install-starship) (install-psmux) (install-vsbuildtools) (install-rust) (install-python) (install-jupyter) (install-node) (install-font) (install-python-lsp) (install-typescript-lsp) (install-wsl) (install-claude-plugin-all)
+install-dev: (install-git) (install-fzf) (install-jq) (install-ripgrep) (install-psfzf) (install-pses) (install-starship) (install-psmux) (install-vsbuildtools) (install-rust) (install-python) (install-jupyter) (install-node) (install-font) (install-python-lsp) (install-typescript-lsp) (install-playwright) (install-wsl) (install-claude-plugin-all)
 
 [doc('Install Git for Windows (Portable, D:\\DevEnvs)')]
 [group('dev')]
@@ -117,6 +117,11 @@ install-python version="3.14.4":
 install-node version="24.14.1":
     @& "{{scripts}}/install-node.ps1" -Version "{{version}}"
 
+[doc('Install Playwright CLI (@playwright/cli)')]
+[group('dev')]
+install-playwright:
+    @& "{{scripts}}/install-playwright.ps1"
+
 [doc('Install CaskaydiaCove Nerd Font (Cascadia Code + Nerd Font icons)')]
 [group('dev')]
 install-font:
@@ -136,7 +141,7 @@ install-typescript-lsp:
     @& "{{scripts}}/install-typescript-lsp.ps1"
 
 [doc('Install Claude Code and all plugins')]
-install-claude: (install-claude-cli) (install-claude-jupyter) (install-claude-plugin-all)
+install-claude: (install-claude-cli) (install-claude-jupyter) (install-claude-plugin-all) (install-playwright-skills)
 
 [doc('Install Claude Code CLI (GCS distribution)')]
 [group('claude')]
@@ -178,6 +183,11 @@ install-claude-plugin-powershell:
 install-claude-plugin *args:
     @& "{{scripts}}/install-claude-plugin.ps1" {{args}}
 
+[doc('Install Playwright skills for Claude Code')]
+[group('claude')]
+install-playwright-skills:
+    @& "{{scripts}}/install-playwright-skills.ps1"
+
 [doc('Setup Claude Code API credentials (interactive)')]
 [group('claude')]
 setup-claude *args:
@@ -213,7 +223,7 @@ install-wsl:
 # =============================================
 
 [doc('Uninstall all development tools')]
-uninstall-dev: _pre-uninstall-check (uninstall-git) (uninstall-fzf) (uninstall-jq) (uninstall-ripgrep) (uninstall-psfzf) (uninstall-pses) (uninstall-starship) (uninstall-psmux) (uninstall-vsbuildtools) (uninstall-rust) (uninstall-python) (uninstall-jupyter) (uninstall-node) (uninstall-font) (uninstall-python-lsp) (uninstall-typescript-lsp) (uninstall-wsl) _post-uninstall-summary
+uninstall-dev: _pre-uninstall-check (uninstall-git) (uninstall-fzf) (uninstall-jq) (uninstall-ripgrep) (uninstall-psfzf) (uninstall-pses) (uninstall-starship) (uninstall-psmux) (uninstall-vsbuildtools) (uninstall-rust) (uninstall-python) (uninstall-jupyter) (uninstall-node) (uninstall-font) (uninstall-python-lsp) (uninstall-typescript-lsp) (uninstall-playwright) (uninstall-wsl) _post-uninstall-summary
 
 [doc('Uninstall Git for Windows')]
 [group('dev')]
@@ -285,6 +295,11 @@ uninstall-python:
 uninstall-node:
     @& "{{scripts}}/uninstall-node.ps1"
 
+[doc('Uninstall Playwright CLI')]
+[group('dev')]
+uninstall-playwright:
+    @& "{{scripts}}/uninstall-playwright.ps1" -Force
+
 [doc('Uninstall CaskaydiaCove Nerd Font')]
 [group('dev')]
 uninstall-font:
@@ -310,7 +325,7 @@ uninstall-wsl:
     @& "{{scripts}}/uninstall-wsl.ps1" -DistroName "{{wsl_distro}}" -TargetDir "{{wsl_base_dir}}/{{wsl_distro}}" -RemoveBackup
 
 [doc('Uninstall Claude Code and all plugins')]
-uninstall-claude: (uninstall-claude-cli) (uninstall-claude-jupyter) (uninstall-claude-plugin-all)
+uninstall-claude: (uninstall-claude-cli) (uninstall-claude-jupyter) (uninstall-claude-plugin-all) (uninstall-playwright-skills)
 
 [doc('Uninstall Claude Code CLI and configuration')]
 [group('claude')]
@@ -352,12 +367,17 @@ uninstall-claude-plugin-powershell:
 uninstall-claude-plugin *args:
     @& "{{scripts}}/uninstall-claude-plugin.ps1" {{args}}
 
+[doc('Uninstall Playwright skills from Claude Code')]
+[group('claude')]
+uninstall-playwright-skills:
+    @& "{{scripts}}/uninstall-playwright-skills.ps1" -Force
+
 # =============================================
 #  status
 # =============================================
 
 [doc('Show status of all development tools')]
-status-dev: (status-git) (status-fzf) (status-jq) (status-ripgrep) (status-psfzf) (status-pses) (status-starship) (status-psmux) (status-vsbuildtools) (status-rust) (status-python) (status-jupyter) (status-node) (status-font) (status-python-lsp) (status-typescript-lsp) (status-wsl)
+status-dev: (status-git) (status-fzf) (status-jq) (status-ripgrep) (status-psfzf) (status-pses) (status-starship) (status-psmux) (status-vsbuildtools) (status-rust) (status-python) (status-jupyter) (status-node) (status-font) (status-python-lsp) (status-typescript-lsp) (status-playwright) (status-wsl)
 
 [doc('Show Git status')]
 [group('dev')]
@@ -447,6 +467,11 @@ status-python-lsp:
 status-typescript-lsp:
     @& "{{scripts}}/check-typescript-lsp.ps1"
 
+[doc('Show Playwright CLI status')]
+[group('dev')]
+status-playwright:
+    @& "{{scripts}}/check-playwright.ps1"
+
 [doc('Show WSL status')]
 [group('dev')]
 status-wsl:
@@ -458,7 +483,7 @@ status-jupyter:
     @& "{{scripts}}/check-jupyter.ps1"
 
 [doc('Show Claude Code status')]
-status-claude: (status-claude-cli) (status-claude-jupyter)
+status-claude: (status-claude-cli) (status-claude-jupyter) (status-playwright-skills)
 
 [doc('Show Claude Code CLI status')]
 [group('claude')]
@@ -469,6 +494,11 @@ status-claude-cli:
 [group('claude')]
 status-claude-jupyter:
     @& "{{scripts}}/check-claude-jupyter.ps1"
+
+[doc('Show Playwright skills status')]
+[group('claude')]
+status-playwright-skills:
+    @& "{{scripts}}/check-playwright-skills.ps1"
 
 [doc('Show all Claude Code plugins status')]
 [group('claude')]

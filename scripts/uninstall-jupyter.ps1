@@ -28,6 +28,3 @@ if (Test-Path $uvBin) {
         Remove-Item -Force -ErrorAction SilentlyContinue
 }
 Write-Host "[OK] jupyter-core uninstalled" -ForegroundColor Green
-else {
-    Write-Host "[OK] jupyter-core not found" -ForegroundColor Green
-}

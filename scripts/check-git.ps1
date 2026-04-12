@@ -17,7 +17,6 @@ $GitDir    = "D:\DevEnvs\Git"
 $GitCmd    = "$GitDir\cmd"
 $GitExe    = "$GitCmd\git.exe"
 $GitUsrBin = "$GitDir\usr\bin"
-$Repo      = "git-for-windows/git"
 $RegKey    = "HKCU:\Software\GitForWindows"
 
 $installed     = $false

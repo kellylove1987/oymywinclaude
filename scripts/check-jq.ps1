@@ -12,7 +12,6 @@ param()
 
 $binDir  = "$env:USERPROFILE\.local\bin"
 $exePath = "$binDir\jq.exe"
-$repo    = "jqlang/jq"
 
 Write-Host "--- jq ---" -ForegroundColor Cyan
 

@@ -122,7 +122,7 @@ if (Test-Path $claudeJson) {
 Write-Host ""
 Write-Host "  LSP Support:" -ForegroundColor DarkGray
 
-$env:CLAUDE_CODE_GIT_BASH_PATH = "D:\DevEnvs\Git\usr\bin\bash.exe"
+$env:CLAUDE_CODE_GIT_BASH_PATH = "D:\DevEnvs\Git\bin\bash.exe"
 $pluginOutput = if ($claudePath) {
     try {
         & claude plugin list 2>&1 | Out-String

@@ -12,12 +12,11 @@ param()
 
 $binDir  = "$env:USERPROFILE\.local\bin"
 $exePath = "$binDir\rg.exe"
-$repo    = "BurntSushi/ripgrep"
 
 Write-Host "--- ripgrep ---" -ForegroundColor Cyan
 
 if (-not (Test-Path $exePath)) {
-    Write-Host "[NOT INSTALLED]" -ForegroundColor Yellow
+    Write-Host "[NOT INSTALLED]" -ForegroundColor Red
     return
 }
 

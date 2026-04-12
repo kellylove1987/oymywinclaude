@@ -1,3 +1,5 @@
+#Requires -Version 5.1
+
 param(
     [Parameter(Mandatory)][string]$ApiKey,
     [string]$BaseUrl = "https://open.bigmodel.cn/api/anthropic",

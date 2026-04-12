@@ -39,24 +39,8 @@ else {
 }
 
 # ---- 2. Remove from PATH ----
-$userPath = [Environment]::GetEnvironmentVariable("Path", "User")
-if ($userPath) {
-    $entries = $userPath -split ';' | Where-Object { $_.Trim() -ne '' }
-    $cleaned = $entries | Where-Object {
-        $normalized = $_.TrimEnd('\')
-        ($normalized -ne $GitCmd) -and ($normalized -ne $GitUsrBin) -and
-        (-not $normalized.StartsWith("$GitDir\", [StringComparison]::OrdinalIgnoreCase))
-    }
-
-    $newPath = ($cleaned -join ';')
-    if ($newPath -ne ($entries -join ';')) {
-        [Environment]::SetEnvironmentVariable("Path", $newPath, "User")
-        Write-Host "[OK] Removed Git entries from user PATH" -ForegroundColor Green
-    }
-    else {
-        Write-Host "[OK] Git not found in user PATH (already clean)" -ForegroundColor DarkGray
-    }
-}
+Remove-UserPath -Dir $GitCmd
+Remove-UserPath -Dir $GitUsrBin
 
 # Clean current session PATH
 $env:PATH = ($env:PATH -split ';' | Where-Object {
