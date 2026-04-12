@@ -19,7 +19,6 @@ if (-not $pwCmd) {
     return
 }
 
-Set-ConsoleUtf8
 $ver = (& playwright-cli --version 2>$null | Out-String).Trim()
 Write-Host "[OK] $ver" -ForegroundColor Green
 Write-Host "  Location: $($pwCmd.Source)" -ForegroundColor DarkGray

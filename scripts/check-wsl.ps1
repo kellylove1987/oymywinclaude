@@ -18,7 +18,6 @@ $ErrorActionPreference = "Stop"
 Write-Host "--- WSL: $DistroName ---" -ForegroundColor Cyan
 
 # 1. Check if distro exists
-Set-ConsoleUtf8
 $wslOutput = wsl.exe -l -v 2>$null
 $wslList = $wslOutput -split "`n" | Where-Object { $_.Trim() -ne "" }
 # Simple check - just look for the distro name characters

@@ -3,6 +3,9 @@
 # ── 统一安装包缓存根目录 ──
 $script:DevSetupRoot = "D:\DevSetup"
 
+# ── 全局设置：确保外部 CLI 输出 UTF-8 正确显示（emoji/Unicode） ──
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
 function Set-ConsoleUtf8 {
     <#
     .SYNOPSIS

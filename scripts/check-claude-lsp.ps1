@@ -41,7 +41,6 @@ else {
 
 # Check Claude plugin
 try {
-    Set-ConsoleUtf8
     $env:CLAUDE_CODE_GIT_BASH_PATH = "D:\DevEnvs\Git\bin\bash.exe"
     $pluginOutput = & claude plugin list 2>&1
     if ($pluginOutput -match "pyright-lsp@claude-plugins-official") {
@@ -78,7 +77,6 @@ else {
 
 # Check Claude plugin
 try {
-    Set-ConsoleUtf8
     $env:CLAUDE_CODE_GIT_BASH_PATH = "D:\DevEnvs\Git\bin\bash.exe"
     $pluginOutput = & claude plugin list 2>&1
     if ($pluginOutput -match "typescript-lsp@claude-plugins-official") {
@@ -129,7 +127,6 @@ else {
 
     # Check Claude plugin
     try {
-        Set-ConsoleUtf8
         $env:CLAUDE_CODE_GIT_BASH_PATH = "D:\DevEnvs\Git\bin\bash.exe"
         $pluginOutput = & claude plugin list 2>&1
         if ($pluginOutput -match "powershell-lsp@") {
