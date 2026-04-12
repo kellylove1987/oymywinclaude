@@ -28,6 +28,7 @@ Write-Host "[OK] playwright-cli found at $($pwCmd.Source)" -ForegroundColor Gree
 Write-Host "[INFO] Installing Playwright skills for Claude Code..." -ForegroundColor Cyan
 
 try {
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
     & playwright-cli install --skills 2>&1 | ForEach-Object { Write-Host "  $_" -ForegroundColor DarkGray }
     Write-Host "[OK] Playwright skills installed!" -ForegroundColor Green
 }
