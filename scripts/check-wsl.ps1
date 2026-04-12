@@ -10,6 +10,8 @@ param(
     [switch]$Detailed
 )
 
+. "$PSScriptRoot\helpers.ps1"
+
 # Error action preference
 $ErrorActionPreference = "Stop"
 

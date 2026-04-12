@@ -1,5 +1,7 @@
 # Check Claude Code installation and configuration status
 
+. "$PSScriptRoot\helpers.ps1"
+
 Write-Host "--- Claude Code ---" -ForegroundColor Cyan
 
 # --- 1. Binary ---

@@ -8,6 +8,8 @@
 [CmdletBinding()]
 param()
 
+. "$PSScriptRoot\helpers.ps1"
+
 Write-Host "--- Playwright CLI ---" -ForegroundColor Cyan
 
 $pwCmd = Get-Command playwright-cli -ErrorAction SilentlyContinue

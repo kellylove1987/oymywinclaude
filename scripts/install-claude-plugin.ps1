@@ -15,6 +15,8 @@ param(
     [string]$PluginType = "all"
 )
 
+. "$PSScriptRoot\helpers.ps1"
+
 $env:CLAUDE_CODE_GIT_BASH_PATH = "D:\DevEnvs\Git\bin\bash.exe"
 
 Write-Host ""
