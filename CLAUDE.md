@@ -60,6 +60,15 @@ templates/
 - PowerShell scripts (`.ps1`, `.psm1`, `.psd1`): CRLF
 - Config files (`.json`, `.toml`, `.yaml`, `.md`): LF
 
+### LSP (PowerShell Editor Services)
+- `helpers.ps1` sets `[Console]::OutputEncoding = UTF8` at top level — all dot-sourcing scripts get it automatically
+- Shared helpers use auto-init pattern: settings that should always apply go at `helpers.ps1` top level, not in functions requiring manual calls
+- **After editing files in-session**: LSP cache is stale until refreshed. Run `touch <file>` on modified files before relying on `findReferences` / `goToDefinition` results
+- **Verify index readiness**: after touch, wait ~5 seconds, then run a known canary query (e.g. `findReferences` on `Refresh-Environment` should return 9 references). If count is wrong, index isn't ready yet
+- **Index completeness**: `documentSymbol` on `helpers.ps1` should return 100+ symbols when fully indexed; fewer means still building
+- Supported ops: `documentSymbol`, `workspaceSymbol`, `goToDefinition`, `findReferences`, `hover`
+- Unsupported ops: `prepareCallHierarchy`, `incomingCalls`, `outgoingCalls`, `goToImplementation`
+
 ## Common Commands
 
 ```bash

@@ -55,15 +55,10 @@ PowerShellEditorServices.json
 *.log
 
 # Claude Code specific
-# Global Claude Code directories (cache, tasks, teams are project-local too)
-.claude/cache/
-.claude/tasks/
-.claude/teams/
+.claude/
 
-# Project-level Claude Code configuration files
-.claude/settings.json
-.claude/settings.local.json
-.claude.json
+# Playwright
+.playwright/
 
 # Justfile backup
 *.just~
