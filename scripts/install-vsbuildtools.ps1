@@ -55,8 +55,9 @@ $ErrorActionPreference = 'Stop'
     [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
 # ── Configuration ──
-$script:LayoutDir    = "D:\DevSetup\VSBuildTools\Layout"
-$script:InstallPath  = "D:\DevEnvs\VSBuildTools"
+$script:LayoutDir    = $script:VSBuildTools_LayoutDir
+$script:CacheDir     = $script:VSBuildTools_CacheDir
+$script:InstallPath  = $script:VSBuildTools_InstallPath
 $script:TimeoutMs    = 1800000  # 30 min
 
 Write-Host ""
@@ -86,12 +87,27 @@ if ((Test-Path "$script:InstallPath\VC\Tools\MSVC")) {
     exit 0
 }
 
-# ── Step 2: Validate layout ──
+# ── Step 2: Validate or create layout ──
 $bootstrapper = Join-Path $script:LayoutDir "vs_buildtools.exe"
 if (-not (Test-Path $bootstrapper)) {
-    Write-Host "  [ERROR] Layout not found: $script:LayoutDir" -ForegroundColor Red
-    Write-Host "  Run layout creation first." -ForegroundColor DarkGray
-    exit 1
+    Write-Host "  [WARN] Layout not found: $script:LayoutDir" -ForegroundColor Yellow
+    Write-Host "  [INFO] Auto-creating layout (this will download ~3-5 GB)..." -ForegroundColor Cyan
+    Write-Host ""
+
+    # Invoke layout creation script
+    $layoutScript = Join-Path $PSScriptRoot "create-vsbuildtools-layout.ps1"
+    & $layoutScript
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "  [ERROR] Layout creation failed" -ForegroundColor Red
+        exit 1
+    }
+
+    # Re-verify
+    if (-not (Test-Path $bootstrapper)) {
+        Write-Host "  [ERROR] Layout still not found after creation" -ForegroundColor Red
+        exit 1
+    }
+    Write-Host ""
 }
 
 # ── Step 3: Install from layout ──
@@ -103,10 +119,10 @@ Write-Host ""
 $installArgs = @(
     "--passive", "--wait", "--norestart", "--noweb",
     "--installPath", $script:InstallPath,
-    "--add", "Microsoft.VisualStudio.Component.VC.Tools.x86.x64;includeRecommended",
-    "--add", "Microsoft.VisualStudio.Component.Windows11SDK.22621;includeRecommended",
-    "--add", "Microsoft.VisualStudio.Component.Windows11SDK.26100;includeRecommended",
-    "--addProductLang", "en-US"
+    "--path", "cache=$script:CacheDir",
+    "--add", "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+    "--add", "Microsoft.VisualStudio.Component.Windows11SDK.22621",
+    "--add", "Microsoft.VisualStudio.Component.Windows11SDK.26100"
 )
 
 Write-Host "  [INFO] Installing... (this may take 5-15 minutes)" -ForegroundColor Cyan

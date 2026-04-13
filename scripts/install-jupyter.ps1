@@ -14,6 +14,9 @@ param(
 
 . "$PSScriptRoot\helpers.ps1"
 
+# Refresh environment to pick up Python/uv from previous install steps
+Refresh-Environment
+
 $ErrorActionPreference = "Stop"
 
 # Package versions

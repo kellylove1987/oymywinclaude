@@ -14,7 +14,7 @@ param()
 
 . "$PSScriptRoot\helpers.ps1"
 
-$InstallRoot = "D:\DevEnvs\VSBuildTools"
+$InstallRoot = $script:VSBuildTools_InstallPath
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
 
 Write-Host "--- VS Build Tools ---" -ForegroundColor Cyan

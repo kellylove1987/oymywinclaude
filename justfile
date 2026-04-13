@@ -18,8 +18,8 @@ default:
 #  install
 # =============================================
 
-[doc('Install all development tools')]
-install-dev: (install-git) (install-fzf) (install-jq) (install-ripgrep) (install-psfzf) (install-pses) (install-starship) (install-psmux) (install-vsbuildtools) (install-rust) (install-python) (install-jupyter) (install-node) (install-font) (install-python-lsp) (install-typescript-lsp) (install-playwright) (install-wsl) (install-claude-plugin-all)
+[doc('Install all development tools (excludes WSL)')]
+install-dev: (install-git) (install-fzf) (install-jq) (install-ripgrep) (install-psfzf) (install-pses) (install-starship) (install-psmux) (create-vsbuildtools-layout) (install-vsbuildtools) (install-rust) (install-python) (install-jupyter) (install-node) (install-font) (install-python-lsp) (install-typescript-lsp) (install-playwright) (install-claude-plugin-all)
 
 [doc('Install Git for Windows (Portable, D:\\DevEnvs)')]
 [group('dev')]
@@ -95,6 +95,11 @@ install-psmux:
         -ArchiveName "psmux-{tag}-windows-x64.zip" \
         -TagPrefix "v" \
         -CacheDir "psmux"
+
+[doc('Create VS Build Tools offline layout (~3-5 GB download)')]
+[group('dev')]
+create-vsbuildtools-layout:
+    @& "{{scripts}}/create-vsbuildtools-layout.ps1"
 
 [doc('Install VS Build Tools (Rust MSVC deps) — requires admin')]
 [group('dev')]
@@ -208,7 +213,7 @@ wsl_user := "ray"
 wsl_pass := "ubuntu"
 
 [doc('Install default WSL environment (Ubuntu 24.04 + ai-linux)')]
-[group('dev')]
+[group('wsl')]
 install-wsl:
     @& "{{scripts}}/install-wsl.ps1" \
         -DistroName "{{wsl_distro}}" \
@@ -222,8 +227,8 @@ install-wsl:
 #  uninstall
 # =============================================
 
-[doc('Uninstall all development tools')]
-uninstall-dev: _pre-uninstall-check (uninstall-git) (uninstall-fzf) (uninstall-jq) (uninstall-ripgrep) (uninstall-psfzf) (uninstall-pses) (uninstall-starship) (uninstall-psmux) (uninstall-vsbuildtools) (uninstall-rust) (uninstall-python) (uninstall-jupyter) (uninstall-node) (uninstall-font) (uninstall-python-lsp) (uninstall-typescript-lsp) (uninstall-playwright) (uninstall-wsl) _post-uninstall-summary
+[doc('Uninstall all development tools (excludes WSL)')]
+uninstall-dev: _pre-uninstall-check (uninstall-git) (uninstall-fzf) (uninstall-jq) (uninstall-ripgrep) (uninstall-psfzf) (uninstall-pses) (uninstall-starship) (uninstall-psmux) (uninstall-vsbuildtools) (uninstall-rust) (uninstall-python) (uninstall-jupyter) (uninstall-node) (uninstall-font) (uninstall-python-lsp) (uninstall-typescript-lsp) (uninstall-playwright) _post-uninstall-summary
 
 [doc('Uninstall Git for Windows')]
 [group('dev')]
@@ -320,7 +325,7 @@ uninstall-typescript-lsp:
     @& "{{scripts}}/uninstall-typescript-lsp.ps1"
 
 [doc('Uninstall default WSL environment')]
-[group('dev')]
+[group('wsl')]
 uninstall-wsl:
     @& "{{scripts}}/uninstall-wsl.ps1" -DistroName "{{wsl_distro}}" -TargetDir "{{wsl_base_dir}}/{{wsl_distro}}" -RemoveBackup
 
@@ -376,8 +381,8 @@ uninstall-playwright-skills:
 #  status
 # =============================================
 
-[doc('Show status of all development tools')]
-status-dev: (status-git) (status-fzf) (status-jq) (status-ripgrep) (status-psfzf) (status-pses) (status-starship) (status-psmux) (status-vsbuildtools) (status-rust) (status-python) (status-jupyter) (status-node) (status-font) (status-python-lsp) (status-typescript-lsp) (status-playwright) (status-wsl)
+[doc('Show status of all development tools (excludes WSL)')]
+status-dev: (status-git) (status-fzf) (status-jq) (status-ripgrep) (status-psfzf) (status-pses) (status-starship) (status-psmux) (status-vsbuildtools) (status-rust) (status-python) (status-jupyter) (status-node) (status-font) (status-python-lsp) (status-typescript-lsp) (status-playwright)
 
 [doc('Show Git status')]
 [group('dev')]
@@ -430,6 +435,11 @@ status-psmux:
         -ExeName "psmux.exe" \
         -TagPrefix "v"
 
+[doc('Show VS Build Tools layout status')]
+[group('dev')]
+status-vsbuildtools-layout:
+    @& "{{scripts}}/check-vsbuildtools-layout.ps1"
+
 [doc('Show VS Build Tools status')]
 [group('dev')]
 status-vsbuildtools:
@@ -473,7 +483,7 @@ status-playwright:
     @& "{{scripts}}/check-playwright.ps1"
 
 [doc('Show WSL status')]
-[group('dev')]
+[group('wsl')]
 status-wsl:
     @& "{{scripts}}/check-wsl.ps1" -DistroName "{{wsl_distro}}" -ExpectedUser "{{wsl_user}}"
 

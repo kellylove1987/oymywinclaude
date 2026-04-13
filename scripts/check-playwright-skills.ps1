@@ -9,6 +9,7 @@
 param()
 
 . "$PSScriptRoot\helpers.ps1"
+Refresh-Environment
 
 $env:CLAUDE_CODE_GIT_BASH_PATH = "D:\DevEnvs\Git\bin\bash.exe"
 
@@ -24,18 +25,12 @@ if (-not $pwCmd) {
 Write-Host "[OK] playwright-cli: $($pwCmd.Source)" -ForegroundColor Green
 
 # ---- 2. Check if skills are registered ----
-# Try to list installed skills via claude skill list or similar
-$claudeCmd = Get-Command claude -ErrorAction SilentlyContinue
-if ($claudeCmd) {
-    $output = & claude skill list 2>&1
-    if ($output -match "playwright") {
-        Write-Host "[OK] Playwright skills: registered" -ForegroundColor Green
-    }
-    else {
-        Write-Host "[WARN] Playwright skills: not registered" -ForegroundColor Yellow
-        Write-Host "  Run 'just install-playwright-skills' to install" -ForegroundColor DarkGray
-    }
+# Fast check: verify skills directory exists instead of calling CLI
+$skillsDir = Join-Path $PWD ".claude\skills\playwright-cli"
+if (Test-Path $skillsDir) {
+    Write-Host "[OK] Playwright skills: registered" -ForegroundColor Green
 }
 else {
-    Write-Host "[INFO] Claude CLI not found, cannot check skill status" -ForegroundColor Cyan
+    Write-Host "[WARN] Playwright skills: not registered" -ForegroundColor Yellow
+    Write-Host "  Run 'just install-playwright-skills' to install" -ForegroundColor DarkGray
 }

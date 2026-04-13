@@ -40,10 +40,19 @@ function Register-Plugin {
     $escaped = [regex]::Escape($PluginId)
     if ($output -match $escaped) {
         Write-Host "[OK] $PluginId : already registered" -ForegroundColor Green
+        return $true
     }
     else {
-        & claude plugin install $PluginId *>$null
-        Write-Host "[OK] $PluginId : registered" -ForegroundColor Green
+        $installOutput = & claude plugin install $PluginId 2>&1
+        if ($LASTEXITCODE -eq 0) {
+            Write-Host "[OK] $PluginId : registered" -ForegroundColor Green
+            return $true
+        }
+        else {
+            Write-Host "[ERROR] $PluginId : install failed (exit code $LASTEXITCODE)" -ForegroundColor Red
+            Write-Host "       Output: $installOutput" -ForegroundColor DarkGray
+            return $false
+        }
     }
 }
 

@@ -6,6 +6,7 @@
 #>
 
 . "$PSScriptRoot\helpers.ps1"
+Refresh-Environment
 
 Write-Host "--- Checking jupyter ---" -ForegroundColor Cyan
 

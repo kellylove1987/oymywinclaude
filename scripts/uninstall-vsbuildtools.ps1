@@ -5,15 +5,17 @@
 .DESCRIPTION
     Uses InstallCleanup.exe -full for thorough removal, then cleans
     install directories and instance registry data.
-    Layout at D:\DevSetup\VSBuildTools\Layout is preserved for reinstall.
+    Layout is preserved for reinstall.
 #>
 
+[CmdletBinding()]
 [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingWriteHost', '',
     Justification = 'Interactive uninstall script')]
-[CmdletBinding()]
 param(
     [switch]$Force
 )
+
+. "$PSScriptRoot\helpers.ps1"
 
 $shell = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell' }
 
@@ -65,7 +67,7 @@ try {
     }
 
     # ── Step 2: Remove install directory ──
-    $installDir = "D:\DevEnvs\VSBuildTools"
+    $installDir = $script:VSBuildTools_InstallPath
     if (Test-Path $installDir) {
         Write-Host "  [INFO] Removing $installDir ..." -ForegroundColor Cyan
         Remove-Item $installDir -Recurse -Force -ErrorAction SilentlyContinue
@@ -73,7 +75,7 @@ try {
     }
 
     # ── Step 3: Remove shared directory ──
-    $sharedDir = "D:\DevEnvs\VSBuildTools\_shared"
+    $sharedDir = Join-Path $script:VSBuildTools_InstallPath "_shared"
     if (Test-Path $sharedDir) {
         Write-Host "  [INFO] Removing $sharedDir ..." -ForegroundColor Cyan
         Remove-Item $sharedDir -Recurse -Force -ErrorAction SilentlyContinue
@@ -90,7 +92,7 @@ try {
 
     Write-Host ""
     Write-Host "  [OK] VS Build Tools uninstall complete" -ForegroundColor Green
-    Write-Host "  Layout preserved at: D:\DevSetup\VSBuildTools\Layout" -ForegroundColor DarkGray
+    Write-Host "  Layout preserved at: $($script:VSBuildTools_LayoutDir)" -ForegroundColor DarkGray
 
 } catch {
     Write-Host "  [ERROR] $_" -ForegroundColor Red

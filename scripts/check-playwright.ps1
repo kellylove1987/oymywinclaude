@@ -9,6 +9,7 @@
 param()
 
 . "$PSScriptRoot\helpers.ps1"
+Refresh-Environment
 
 Write-Host "--- Playwright CLI ---" -ForegroundColor Cyan
 

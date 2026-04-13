@@ -3,6 +3,12 @@
 # ── 统一安装包缓存根目录 ──
 $script:DevSetupRoot = "D:\DevSetup"
 
+# ── VS Build Tools 共享路径 ──
+$script:VSBuildTools_LayoutDir    = "D:\DevSetup\VSBuildTools\Layout"
+$script:VSBuildTools_Bootstrapper = "D:\DevSetup\VSBuildTools\vs_buildtools.exe"
+$script:VSBuildTools_CacheDir     = "C:\VSBuildToolsCache"
+$script:VSBuildTools_InstallPath  = "D:\DevEnvs\VSBuildTools"
+
 # ── 全局设置：确保外部 CLI 输出 UTF-8 正确显示（emoji/Unicode） ──
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 

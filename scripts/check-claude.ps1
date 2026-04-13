@@ -1,6 +1,7 @@
 # Check Claude Code installation and configuration status
 
 . "$PSScriptRoot\helpers.ps1"
+Refresh-Environment
 
 Write-Host "--- Claude Code ---" -ForegroundColor Cyan
 
@@ -153,7 +154,8 @@ if ($pyrightCmd) {
     Write-Host "      Plugin: $pluginStatus" -ForegroundColor $statusColor
 } else {
     Write-Host "    Pyright: not installed" -ForegroundColor Yellow
-    Write-Host "      Run 'just install-claude-lsp python' to install" -ForegroundColor DarkGray
+    Write-Host "      Run 'just install-python-lsp' to install Pyright" -ForegroundColor DarkGray
+    Write-Host "      Run 'just install-claude-plugin-python' to register plugin" -ForegroundColor DarkGray
 }
 
 # TypeScript LSP
@@ -173,7 +175,8 @@ if ($tscCmd) {
     Write-Host "      Plugin: $pluginStatus" -ForegroundColor $statusColor
 } else {
     Write-Host "    TypeScript: not installed" -ForegroundColor Yellow
-    Write-Host "      Run 'just install-claude-lsp typescript' to install" -ForegroundColor DarkGray
+    Write-Host "      Run 'just install-typescript-lsp' to install TypeScript LSP" -ForegroundColor DarkGray
+    Write-Host "      Run 'just install-claude-plugin-typescript' to register plugin" -ForegroundColor DarkGray
 }
 
 Write-Host ""
